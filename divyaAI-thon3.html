@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mental Health & Finance Manager</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    margin: 0; padding: 10px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  h1, h2 {
+    color: #204b8c;
+    margin-bottom: 6px;
+  }
+  .app-section {
+    background: white;
+    width: 100%; max-width: 480px;
+    margin: 15px 0; padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+  }
+  label {
+    font-weight: bold;
+    margin-top: 12px;
+    display: block;
+  }
+  input[type=text], input[type=number], select, textarea {
+    width: 100%;
+    padding: 8px 10px;
+    margin-top: 6px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+  }
+  button {
+    margin-top: 15px;
+    background-color: #204b8c;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+  }
+  .output {
+    margin-top: 12px;
+    background: #cee4ff;
+    border-radius: 6px;
+    padding: 10px;
+    white-space: pre-wrap;
+    font-family: Consolas, monospace;
+    min-height: 60px;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-section" id="mental-health">
+  <h1>Mental Health Wellness</h1>
+  <label for="mood-input">Daily Mood Check-in:</label>
+  <select id="mood-input">
+    <option value="" disabled selected>Select your mood</option>
+    <option>Happy</option>
+    <option>Sad</option>
+    <option>Neutral</option>
+    <option>Stressed</option>
+    <option>Anxious</option>
+  </select>
+  <label for="mood-notes">Additional Notes (optional):</label>
+  <textarea id="mood-notes" rows="3" placeholder="How are you feeling today?"></textarea>
+  <button onclick="submitMood()">Submit Mood</button>
+
+  <div class="output" id="mood-output"></div>
+
+  <h2>Wellness Recommendations</h2>
+  <button onclick="showWellness()">Get Recommendations</button>
+  <div class="output" id="wellness-output"></div>
+
+  <h2>Trend Visualization</h2>  
+  <div class="output" id="trend-output">[Mood trends and sentiment analysis charts will be displayed here]</div>
+</div>
+
+<div class="app-section" id="finance-manager">
+  <h1>Student Finance Manager</h1>
+  <label for="expense-amount">Expense Amount:</label>
+  <input type="number" id="expense-amount" step="0.01" placeholder="e.g. 15.75" />
+  <label for="expense-category">Category:</label>
+  <select id="expense-category">
+    <option value="" disabled selected>Choose or leave blank for auto-category</option>
+    <option>Food</option>
+    <option>Transport</option>
+    <option>Books</option>
+    <option>Entertainment</option>
+    <option>Others</option>
+  </select>
+  <label for="expense-notes">Notes:</label>
+  <input type="text" id="expense-notes" placeholder="e.g. Lunch at campus cafe" />
+  <button onclick="addExpense()">Add Expense</button>
+
+  <div class="output" id="expenses-output"></div>
+
+  <h2>Spending Analysis & Budget Alerts</h2>
+  <button onclick="showSpendingAnalysis()">Show Analysis</button>
+  <div class="output" id="spending-output">[Predictive spending chart and alerts will appear here]</div>
+
+  <h2>Goal Tracking</h2>
+  <label for="goal-input">Financial Goal:</label>
+  <input type="text" id="goal-input" placeholder="e.g. Save $500 by end of semester" />
+  <button onclick="setGoal()">Set Goal</button>
+  <div class="output" id="goal-output"></div>
+</div>
+
+<script>
+  let expenses = [];
+  let financialGoal = '';
+
+  function submitMood() {
+    const mood = document.getElementById('mood-input').value;
+    const notes = document.getElementById('mood-notes').value.trim();
+    const output = document.getElementById('mood-output');
+    if (!mood) {
+      output.textContent = 'Please select your mood before submitting.';
+      return;
+    }
+    // Placeholder sentiment analysis simulation
+    const sentiment = (mood === "Happy") ? "Positive" : (mood === "Sad" || mood === "Anxious" || mood === "Stressed") ? "Negative" : "Neutral";
+    output.textContent = Mood Received: ${mood}\nSentiment: ${sentiment}\nNotes: ${notes || 'None'};
+  }
+
+  function showWellness() {
+    const output = document.getElementById('wellness-output');
+    // Placeholder recommendations
+    output.textContent = `Personalized Wellness Tips:
+- Practice mindfulness meditation daily.
+- Maintain regular sleep schedule.
+- Connect with friends or counselors.
+- Engage in light physical activity.`;
+  }
+
+  function addExpense() {
+    const amount = parseFloat(document.getElementById('expense-amount').value);
+    let category = document.getElementById('expense-category').value;
+    const notes = document.getElementById('expense-notes').value.trim();
+    const output = document.getElementById('expenses-output');
+
+    if (isNaN(amount) || amount <= 0) {
+      output.textContent = 'Please enter a valid expense amount.';
+      return;
+    }
+    if (!category) {
+      // Simple auto-categorization based on keywords in notes
+      if (notes.toLowerCase().includes('bus') || notes.toLowerCase().includes('train')) category = 'Transport';
+      else if (notes.toLowerCase().includes('book') || notes.toLowerCase().includes('library')) category = 'Books';
+      else if (notes.toLowerCase().includes('movie') || notes.toLowerCase().includes('game')) category = 'Entertainment';
+      else category = 'Others';
+    }
+
+    expenses.push({ amount, category, notes });
+    output.textContent = Added Expense - $${amount.toFixed(2)} | Category: ${category}\nNotes: ${notes || 'None'};
+    
+    // Clear inputs
+    document.getElementById('expense-amount').value = '';
+    document.getElementById('expense-category').value = '';
+    document.getElementById('expense-notes').value = '';
+  }
+
+  function showSpendingAnalysis() {
+    const output = document.getElementById('spending-output');
+    if (expenses.length === 0) {
+      output.textContent = 'No expenses recorded yet.';
+      return;
+    }
+    // Simple spending summary and basic alert
+    let total = 0;
+    let categoryTotals = {};
+    expenses.forEach(e => {
+      total += e.amount;
+      category
